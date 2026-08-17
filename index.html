@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dust Bunny Census</title>
+    <meta name="description" content="Find and count the dust bunnies before the vacuum inspector arrives.">
+    <meta property="og:title" content="Dust Bunny Census">
+    <meta property="og:description" content="A tiny room, seven dust bunnies, and one very official clipboard.">
+    <meta name="theme-color" content="#d5b48a">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="./">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐇%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="census-shell">
+      <header class="masthead">
+        <div class="seal" aria-hidden="true">DB<br><span>07</span></div>
+        <div class="title-block">
+          <p class="eyebrow">Municipal Domestic Fauna Office · Form 7B</p>
+          <h1>Dust Bunny <em>Census</em></h1>
+          <p class="dek">A routine count of the soft, suspicious population beneath the furniture.</p>
+        </div>
+        <div class="case-file">
+          <span>CASE FILE</span>
+          <strong id="caseNumber">DB-0007</strong>
+          <small>ROOM 01 · ACTIVE</small>
+        </div>
+      </header>
+
+      <section class="briefing">
+        <div class="briefing-copy">
+          <p class="eyebrow">Instructions</p>
+          <h2>Locate all seven residents.</h2>
+          <p>Move the census lamp around the room. When a pair of ears appears, click the bunny and record its presence. The vacuum inspector arrives when the clock says zero.</p>
+        </div>
+        <div class="briefing-stamp">QUIET<br>PLEASE</div>
+        <div class="briefing-note">
+          <span>FIELD NOTE</span>
+          <p id="fieldNote">Dust bunnies prefer edges, shadows, and places the broom has given up on.</p>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="Dust bunny census game">
+        <div class="room-wrap">
+          <div class="room-toolbar">
+            <span class="room-label">ROOM 01 / LIVING ROOM</span>
+            <span class="lamp-status"><i></i> LAMP ACTIVE</span>
+          </div>
+          <div class="room" id="room" tabindex="0" aria-label="Room. Move your pointer over it to aim the census lamp.">
+            <div class="wall-art"><span>please<br>remove<br>shoes</span></div>
+            <div class="window"><i></i><i></i><i></i><i></i><b></b></div>
+            <div class="plant"><i></i><i></i><i></i><b></b></div>
+            <div class="sofa"><span></span><span></span><i></i></div>
+            <div class="table"><i></i><b></b></div>
+            <div class="rug"></div>
+            <div class="board-grid" aria-hidden="true"></div>
+            <div class="lamp-glow" id="lampGlow" aria-hidden="true"></div>
+            <div class="dust-layer" id="dustLayer" aria-hidden="true"></div>
+            <div class="bunnies" id="bunnies"></div>
+            <div class="room-message" id="roomMessage">Move the lamp to begin the inspection.</div>
+          </div>
+          <div class="room-footer">
+            <span><kbd>MOVE</kbd> aim lamp</span>
+            <span><kbd>CLICK</kbd> record resident</span>
+            <span id="roomHint">The room is quieter than it looks.</span>
+          </div>
+        </div>
+
+        <aside class="clipboard">
+          <div class="clip"></div>
+          <div class="clipboard-head">
+            <div>
+              <p class="eyebrow">Official tally</p>
+              <h2>Field Sheet</h2>
+            </div>
+            <div class="round-seal">B<br><span>7</span></div>
+          </div>
+
+          <div class="stat-row">
+            <div><span>COUNTED</span><strong><b id="count">0</b> / 7</strong></div>
+            <div><span>TIME</span><strong id="time">45</strong><small>s</small></div>
+          </div>
+          <div class="progress-track"><i id="progress"></i></div>
+
+          <div class="resident-list" id="residentList" aria-live="polite"></div>
+
+          <div class="clipboard-footer">
+            <div class="error-count"><span>FALSE ALARMS</span><strong id="errors">0</strong></div>
+            <button class="reset-button" id="reset" type="button">Start fresh</button>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer-note">
+        <span>DEPARTMENT OF SMALL, UNLICENSED CREATURES</span>
+        <span>All counts are provisional and emotionally binding.</span>
+      </footer>
+    </main>
+
+    <div class="result-modal" id="resultModal" hidden>
+      <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div class="result-rosette">DB<br><span>07</span></div>
+        <p class="eyebrow" id="resultKicker">Inspection complete</p>
+        <h2 id="resultTitle">A perfectly adequate census.</h2>
+        <p id="resultCopy"></p>
+        <div class="result-score"><span>FINAL SCORE</span><strong id="finalScore">0000</strong></div>
+        <button class="primary-button" id="again" type="button">Conduct another count</button>
+      </div>
+    </div>
+  </body>
+</html>
